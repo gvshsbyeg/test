@@ -49,6 +49,10 @@ int popcnt_func3(int mask)
 // 计算整数 num 二进制形式的位数
 int count_bits_func1(int num)
 {
+	if (num == 0)
+	{
+		return 1;
+	}
 	int res = 0;
 	while (num)
 	{
@@ -66,6 +70,43 @@ int count_bits_func2(int num)
 	}
 	return 32 - __builtin_clz(num);
 } 
+
+// 计算标准指数函数
+long long pow_func1(int base, int exponent)
+{
+
+	if (exponent == 0)
+	{
+		return 1;
+	}
+
+	long long res = 1;
+	
+	for (int i = 1; i <= exponent; i++)
+	{
+		res *= base;
+	}
+
+	return res;
+}
+
+
+long long pow_func2(int base, int exponent)
+{
+	// 快速幂写法
+	if (exponent = 0)
+	{
+		return 1;
+	}
+	long long res = 1;
+	return res;
+}
+
+
+
+
+
+
 
 
 

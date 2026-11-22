@@ -6,6 +6,17 @@
 1. calc_funcs 增加`计算整数 num 二进制形式的位数`
 2. algorithms 增加`将整数转换成二进制形式，不包含前导 0`
 
+2026.11.22程序更新点
+1. calc_funcs 完善 `计算整数 num 二进制形式的位数 count_bits_func1`
+2. calc_funcs 增加 `计算标准指数函数 pow_func1`
+3. algorithms 增加 `求数组中的子序列 sub_sequence_func1`
+
+
+
+
+
+
+
 
 
 

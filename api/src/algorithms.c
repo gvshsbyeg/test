@@ -2,25 +2,32 @@
 #include "../inc/algorithms.h"
 #include "calc_funcs.h"
 
-int** sub_sequence_func1(int* arr, int arr_length)
+// 求数组中的子序列
+void sub_sequence_func1(int* arr, int arr_length, int** ans, int* ansi_size)
 {
-    int n = (1 << arr_length) - 1;
-    int** ans = (int**)malloc(n * sizeof(int*));
-    for (int mask = 1; mask <= n; mask++)
+    for (int mask = 1; mask < (1 << arr_length); mask++)
     {
-        int m = mask / arr_length + 1;
+        int m = popcnt_func2(mask);
         int* res = (int*)malloc(m * sizeof(int));
         int k = 0;
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < arr_length; i++) {
             if (mask & (1 << i))
             {
                 res[k++] = arr[i];
             }
         }
+        ansi_size[mask - 1] = k;
         ans[mask - 1] = res;
     }
-    return ans;
+    return;
 }
+
+void sub_sequence_func2()
+{
+    
+}
+
+
 
 
 // 把整数 num 转换成二进制字符串
