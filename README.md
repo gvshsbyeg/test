@@ -11,7 +11,9 @@
 2. calc_funcs 增加 `计算标准指数函数 pow_func1`
 3. algorithms 增加 `求数组中的子序列 sub_sequence_func1`
 
-
+2026.11.26程序更新点
+1. calc_func 增加 `计算标准指数函数 pow_func2 和 pow_func3(快速幂的迭代和递归写法)`
+2. algorithms 增加 `求数组中的子序列 sub_sequence_func2`
 
 
 

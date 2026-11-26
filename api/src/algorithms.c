@@ -1,6 +1,67 @@
-#include <stdlib.h>
 #include "../inc/algorithms.h"
 #include "calc_funcs.h"
+
+// 初始化结果容器
+void res_init(result_t* res)
+{
+    res->data_capacity = 8;
+    res->data_cur_cnt = 0;
+    res->data = (int**)malloc(res->data_capacity * sizeof(int*));
+    res->data_elem_sizes = (int*)malloc(res->data_capacity * sizeof(int));
+    return;
+}
+
+// 添加一条结果
+void res_push(result_t* res, int* cur, int cur_len)
+{
+    if (res->data_cur_cnt >= res->data_capacity)
+    {
+        res->data_capacity *= 2;
+        int** tmp1 = (int**)malloc(res->data_capacity * sizeof(int*));
+        int* tmp2 = (int*)malloc(res->data_capacity * sizeof(int));
+        if (tmp1 && tmp2)
+        {
+            memcpy(tmp1, res->data, res->data_cur_cnt * sizeof(int*));
+            free(res->data);
+            res->data = tmp1;
+            tmp1 = NULL;
+            memcpy(tmp2, res->data_elem_sizes, res->data_cur_cnt * sizeof(int));
+            free(res->data_elem_sizes);
+            res->data_elem_sizes = tmp2;
+            tmp2 = NULL;
+        }
+        else 
+        {
+            res->data_capacity /= 2;
+            if (tmp1) free(tmp1);
+            if (tmp2) free(tmp2);
+            printf("res->date or res->data_elem_sizes realloc failed!");
+            return;
+        }
+    }
+    int* tmp3 = (int*)malloc(cur_len * sizeof(int));
+    for (int i = 0; i < cur_len; i++)
+    {
+        tmp3[i] = cur[i];
+    }
+    res->data[res->data_cur_cnt] = tmp3;
+    res->data_elem_sizes[res->data_cur_cnt] = cur_len;
+    res->data_cur_cnt++;
+    return;
+}
+
+void res_free(result_t* res)
+{
+    for (size_t i = 0; i < res->data_cur_cnt; i++)
+    {
+        free(res->data[i]);
+    }
+    free(res->data);
+    free(res->data_elem_sizes);
+    res->data_cur_cnt = 0;
+    return;
+}
+
 
 // 求数组中的子序列
 void sub_sequence_func1(int* arr, int arr_length, int** ans, int* ansi_size)
@@ -22,9 +83,15 @@ void sub_sequence_func1(int* arr, int arr_length, int** ans, int* ansi_size)
     return;
 }
 
-void sub_sequence_func2()
+void sub_sequence_func2(int idx, int* arr, int n, int* cur, int cur_len, result_t* res)
 {
-    
+    for (int i = idx; i < n; i++)
+    {
+        cur[cur_len] = arr[i];
+        res_push(res, cur, cur_len + 1);
+        sub_sequence_func2(i + 1, arr, n, cur, cur_len + 1, res);
+    }
+    return;
 }
 
 

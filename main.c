@@ -39,6 +39,8 @@ int main()
 
     // 计算标准指数函数测试
     // printf("%lld\n", pow_func1(5, 5));
+    // printf("%lld\n", pow_func2(10, 6));
+    // printf("%lld\n", pow_func3(15, 5));
 
     // 求数组中的子序列函数测试
     /*
@@ -63,6 +65,25 @@ int main()
     free(sub_sequence_size);
     */
     
+    /*
+    int arr[] = {1, 2, 3, 4, 5};
+    int arr_size = sizeof(arr) / sizeof(arr[0]);
+    result_t res;
+    res_init(&res);
+    int* cur = (int*)malloc(arr_size * sizeof(int));
+    sub_sequence_func2(0, arr, arr_size, cur, 0, &res);
+    for (size_t i = 0; i < res.data_cur_cnt; i++)
+    {
+        for (size_t j = 0; j < res.data_elem_sizes[i]; j++)
+        {
+            printf("%d ", res.data[i][j]);
+        }
+        printf("\n");
+    }
+    res_free(&res);
+    free(cur);
+    */
+
 
 
     

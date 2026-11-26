@@ -10,6 +10,8 @@ int popcnt_func3(int mask);
 int count_bits_func1(int num);
 int count_bits_func2(int num);
 long long pow_func1(int base, int exponent);
+long long pow_func2(int base, int exponent);
+long long pow_func3(int base, int exponent);
 
 
 #endif

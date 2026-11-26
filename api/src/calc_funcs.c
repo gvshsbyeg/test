@@ -94,12 +94,42 @@ long long pow_func1(int base, int exponent)
 long long pow_func2(int base, int exponent)
 {
 	// 快速幂写法
-	if (exponent = 0)
+	if (exponent == 0)
 	{
 		return 1;
 	}
+
 	long long res = 1;
+	long long b = base;
+
+	while (exponent > 0)
+	{
+		if (exponent & 1)
+		{
+			res *= b;
+		}
+		b *= b;
+		exponent >>= 1;
+	}
+
 	return res;
+}
+
+long long pow_func3(int base, int exponent)
+{
+	if (exponent == 0)
+	{
+		return 1;
+	}
+
+	long long half = pow_func3(base, exponent / 2);
+
+	if (exponent & 1)
+	{
+		return half * half * base;
+	}
+	
+	return half * half;
 }
 
 
