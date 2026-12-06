@@ -94,6 +94,59 @@ void sub_sequence_func2(int idx, int* arr, int n, int* cur, int cur_len, result_
     return;
 }
 
+// 求数组中的子数组
+void sub_array_func1(int* arr, int len, result_t* res)
+{
+    int* temp = (int*)malloc(len * sizeof(int));
+    for (int i = 0; i < len; i++)
+    {
+        int k = 0;
+        for (int j = i; j < len; j++)
+        {
+            temp[k++] = arr[j];
+            int* data = (int*)malloc(k * sizeof(int));
+            memcpy(data, temp, k * sizeof(int));
+            res_push(res, data, k);
+        }
+    }
+    free(temp);
+}
+
+void sub_array_func2(int* arr, int len, result_t* res)
+{
+    for (int i = 1; i <= len; i++)
+    {
+        for (int j = 0; j <= len - i; j++)
+        {
+            int* data = (int*)malloc(i * sizeof(int));
+            int idx = 0;
+            for (int k = j; k < j + i; k++)
+            {
+                data[idx++] = arr[k];
+            }
+            res_push(res, data, i);
+        }
+    }
+}
+
+void sub_array_func3(int* arr, int len, result_t* res, int k)
+{
+    if (k > len)
+    {
+        return;
+    }
+    for (int i = 0; i <= len - k; i++)
+    {
+        int* data = (int*)malloc(k * sizeof(int));
+        int idx = 0;
+        for (int j = i; j < i + k; j++)
+        {
+            data[idx++] = arr[j];
+        }
+        res_push(res, data, k);
+    }
+    sub_array_func3(arr, len, res, k + 1);
+}
 
 
 

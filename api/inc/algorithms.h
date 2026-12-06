@@ -23,6 +23,9 @@ void res_free(result_t* res);
 
 void sub_sequence_func1(int* arr, int arr_length, int** ans, int* ansi_size);
 void sub_sequence_func2(int idx, int* arr, int n, int* cur, int cur_len, result_t* res);
+void sub_array_func1(int* arr, int len, result_t* res);
+void sub_array_func2(int* arr, int len, result_t* res);
+void sub_array_func3(int* arr, int len, result_t* res, int k);
 void uint2bin(unsigned int num, char* ans, int bit_len);
 void uint2bin_noprezero(unsigned int num, char* ans);
 

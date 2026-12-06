@@ -84,6 +84,61 @@ int main()
     free(cur);
     */
 
+    // 求数组中的字数组函数测试
+    /*
+    int arr[] = {1, 2, 3, 4, 5};
+    int arr_size = sizeof(arr) / sizeof(arr[0]);
+    result_t res;
+    res_init(&res);
+    sub_array_func1(arr, arr_size, &res);
+    for (size_t i = 0; i < res.data_cur_cnt; i++)
+    {
+        for (size_t j = 0; j < res.data_elem_sizes[i]; j++)
+        {
+            printf("%d ", res.data[i][j]);
+        }
+        printf("\n");
+    }
+    res_free(&res);
+    */
+
+    /*
+    int arr[] = {1, 2, 3, 4, 5};
+    int arr_size = sizeof(arr) / sizeof(arr[0]);
+    result_t res;
+    res_init(&res);
+    sub_array_func2(arr, arr_size, &res);
+    for (size_t i = 0; i < res.data_cur_cnt; i++)
+    {
+        for (size_t j = 0; j < res.data_elem_sizes[i]; j++)
+        {
+            printf("%d ", res.data[i][j]);
+        }
+        printf("\n");
+    }
+    res_free(&res);
+    */
+
+    /*
+    int arr[] = {1, 2, 3, 4, 5};
+    int arr_size = sizeof(arr) / sizeof(arr[0]);
+    result_t res;
+    res_init(&res);
+    sub_array_func3(arr, arr_size, &res, 1);
+    for (size_t i = 0; i < res.data_cur_cnt; i++)
+    {
+        for (size_t j = 0; j < res.data_elem_sizes[i]; j++)
+        {
+            printf("%d ", res.data[i][j]);
+        }
+        printf("\n");
+    }
+    res_free(&res);
+    */
+
+
+    
+
 
 
     

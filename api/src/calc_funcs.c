@@ -128,9 +128,11 @@ long long pow_func3(int base, int exponent)
 	{
 		return half * half * base;
 	}
-	
+
 	return half * half;
 }
+
+
 
 
 
